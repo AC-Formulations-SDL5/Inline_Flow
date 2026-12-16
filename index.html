@@ -3,84 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InFlow Visco · Data</title>
-<meta name="description" content="Data for A Peristaltic Pump That Reads the Rheology of the Liquid It Moves.">
+<title>InFlow Visco</title>
+<meta name="description" content="A peristaltic pump that reads the rheology of the liquid it moves. Interactive data, figures and downloads.">
 <style>
   :root {
-    --ink: #1d1d1f; --ink2: #6e6e73; --line: rgba(255,255,255,.55); --glass: rgba(255,255,255,.42);
-    --glass2: rgba(255,255,255,.62); --shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 20px 50px -20px rgba(30,40,80,.25);
-    --accent: #0071e3; --bg: #f5f5f7;
+    --ink: #1d1d1f; --ink2: #6e6e73; --ink3: #a1a1a6; --line: rgba(255,255,255,.6); --hair: rgba(0,0,0,.08);
+    --glass: rgba(255,255,255,.45); --glass2: rgba(255,255,255,.68); --surface: #fbfbfd;
+    --shadow: 0 1px 0 rgba(255,255,255,.75) inset, 0 24px 60px -24px rgba(30,40,80,.28);
+    --accent: #0071e3; --bg: #f5f5f7; --blue: #2a78d6; --orange: #eb6834; --aqua: #1baf7a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ink: #f5f5f7; --ink2: #a1a1a6; --line: rgba(255,255,255,.14); --glass: rgba(40,40,46,.45);
-      --glass2: rgba(60,60,68,.55); --shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 20px 50px -20px rgba(0,0,0,.6);
-      --accent: #2997ff; --bg: #000;
+      --ink: #f5f5f7; --ink2: #a1a1a6; --ink3: #6e6e73; --line: rgba(255,255,255,.14); --hair: rgba(255,255,255,.1);
+      --glass: rgba(36,36,42,.5); --glass2: rgba(56,56,64,.62); --surface: #111114;
+      --shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 24px 60px -24px rgba(0,0,0,.7);
+      --accent: #2997ff; --bg: #000; --blue: #4f97ec; --orange: #f2834f; --aqua: #33c690;
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg);
     font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased; letter-spacing: -.01em;
   }
-  /* soft liquid light behind the glass */
-  .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; filter: blur(70px) saturate(140%); opacity: .75; }
-  .blobs i { position: absolute; border-radius: 50%; animation: drift 26s ease-in-out infinite alternate; }
+  .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; filter: blur(80px) saturate(140%); opacity: .7; pointer-events: none; }
+  .blobs i { position: absolute; border-radius: 50%; animation: drift 28s ease-in-out infinite alternate; }
   .blobs i:nth-child(1) { width: 46vw; height: 46vw; left: -8vw; top: -10vw; background: #7cc4ff; }
-  .blobs i:nth-child(2) { width: 38vw; height: 38vw; right: -6vw; top: 18vh; background: #c6b6ff; animation-duration: 32s; }
-  .blobs i:nth-child(3) { width: 40vw; height: 40vw; left: 30vw; bottom: -18vw; background: #8ff0d0; animation-duration: 38s; }
-  @media (prefers-color-scheme: dark) { .blobs { opacity: .38; } }
-  @keyframes drift { to { transform: translate3d(6vw, 4vh, 0) scale(1.08); } }
-  @media (prefers-reduced-motion: reduce) { .blobs i { animation: none; } * { transition: none !important; } }
+  .blobs i:nth-child(2) { width: 38vw; height: 38vw; right: -6vw; top: 22vh; background: #c6b6ff; animation-duration: 34s; }
+  .blobs i:nth-child(3) { width: 40vw; height: 40vw; left: 28vw; bottom: -18vw; background: #8ff0d0; animation-duration: 40s; }
+  @media (prefers-color-scheme: dark) { .blobs { opacity: .32; } }
+  @keyframes drift { to { transform: translate3d(6vw, 5vh, 0) scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .blobs i { animation: none; } *, *::before { transition: none !important; animation: none !important; } }
 
-  .glass {
-    background: var(--glass); border: 1px solid var(--line); box-shadow: var(--shadow);
-    -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
-  }
-  nav { position: sticky; top: 12px; z-index: 5; margin: 12px auto 0; width: min(980px, calc(100% - 24px));
+  .glass { background: var(--glass); border: 1px solid var(--line); box-shadow: var(--shadow);
+           -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); }
+  nav { position: sticky; top: 12px; z-index: 20; margin: 12px auto 0; width: min(1080px, calc(100% - 24px));
         border-radius: 18px; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
   nav b { font-weight: 600; letter-spacing: -.02em; }
-  nav a { color: var(--ink2); text-decoration: none; margin-left: 18px; }
+  nav span { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+  nav a { color: var(--ink2); text-decoration: none; }
   nav a:hover { color: var(--ink); }
 
-  main { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 72px 0 96px; }
-  header { text-align: center; margin-bottom: 56px; }
-  .eyebrow { color: var(--ink2); font-size: 15px; font-weight: 500; margin: 0 0 12px; }
-  h1 { font: 600 clamp(34px, 6vw, 56px)/1.07 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
-       letter-spacing: -.03em; margin: 0 auto; max-width: 820px; }
-  .lede { color: var(--ink2); font-size: clamp(17px, 2.2vw, 21px); max-width: 640px; margin: 20px auto 0; }
+  main { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 64px 0 96px; }
+  section { margin-top: 120px; scroll-margin-top: 90px; }
+  .eyebrow { color: var(--accent); font-size: 14px; font-weight: 600; margin: 0 0 10px; letter-spacing: 0; }
+  h1, h2 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; letter-spacing: -.03em; }
+  h1 { font-weight: 700; font-size: clamp(36px, 6.4vw, 64px); line-height: 1.05; margin: 0 auto; max-width: 900px; }
+  h2 { font-weight: 700; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.08; margin: 0; }
+  .lede { color: var(--ink2); font-size: clamp(17px, 2.1vw, 21px); max-width: 680px; margin: 18px auto 0; }
+  .head { text-align: center; margin-bottom: 36px; }
+  .head .lede { margin-top: 12px; }
+  .grad { background: linear-gradient(90deg, #2a78d6, #7b61ff 55%, #1baf7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
-  .card { border-radius: 26px; padding: 24px 24px 20px; display: flex; flex-direction: column; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s; }
+  /* hero */
+  .hero { text-align: center; }
+  .pulse { margin: 44px auto 0; border-radius: 30px; padding: 22px 22px 18px; max-width: 980px; }
+  .pulse svg { display: block; width: 100%; height: auto; }
+  .pulse .cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+  .pulse .cap p { margin: 0; color: var(--ink2); font-size: 14px; text-align: left; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 980px; background: var(--hair); gap: 2px; flex-wrap: wrap; }
+  .seg button { appearance: none; border: 0; background: transparent; color: var(--ink2); font: inherit; font-size: 13px; font-weight: 500;
+                padding: 6px 13px; border-radius: 980px; cursor: pointer; transition: background .25s, color .25s, box-shadow .25s; font-variant-numeric: tabular-nums; }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .seg button:focus-visible, .btn:focus-visible, nav a:focus-visible, .fig:focus-visible, .chip:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 22px; }
+  .stat { border-radius: 24px; padding: 22px; text-align: left; }
+  .stat b { display: block; font: 700 40px/1.05 -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--ink2); font-size: 14px; display: block; margin-top: 6px; }
+  .stat small { color: var(--accent); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* explorer */
+  .explorer { border-radius: 30px; padding: 22px; }
+  .tabs { display: flex; justify-content: center; margin-bottom: 18px; }
+  .ctrl { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; min-height: 36px; }
+  .ctrl h3 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+  .ctrl .sub { color: var(--ink2); font-size: 14px; margin: 2px 0 0; }
+  .ctrl .right { display: flex; gap: 8px; flex-wrap: wrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; min-height: 28px; align-items: center; }
+  .chip { appearance: none; border: 1px solid var(--hair); background: var(--surface); color: var(--ink); font: inherit; font-size: 12.5px;
+          padding: 4px 10px 4px 8px; border-radius: 980px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: opacity .2s; }
+  .chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .chip[aria-pressed="false"] { opacity: .38; }
+  .ramp { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); }
+  .ramp i { width: 120px; height: 8px; border-radius: 4px; display: inline-block; }
+  .plot { position: relative; }
+  .plot svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+  .plot text { fill: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .plot .axl { fill: var(--ink2); font-size: 13px; }
+  .plot .gl { stroke: var(--hair); }
+  .plot .ax { stroke: var(--ink3); }
+  .plot .s { transition: opacity .25s; }
+  .tip { position: absolute; pointer-events: none; z-index: 3; padding: 8px 11px; border-radius: 12px; font-size: 12.5px; line-height: 1.4;
+         color: var(--ink); white-space: nowrap; transform: translate(-50%, calc(-100% - 14px)); opacity: 0; transition: opacity .15s; }
+  .tip b { font-weight: 600; }
+  .tip.on { opacity: 1; }
+  .note { color: var(--ink2); font-size: 13px; margin: 10px 0 0; }
+
+  /* figures */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .fig { border-radius: 24px; padding: 12px 12px 14px; cursor: zoom-in; text-align: left; font: inherit; color: inherit; appearance: none;
+         transition: transform .4s cubic-bezier(.2,.8,.2,1), background .3s; }
+  .fig:hover { transform: translateY(-4px) scale(1.01); background: var(--glass2); }
+  .fig .im { aspect-ratio: 16/10; border-radius: 16px; background: #fff center/contain no-repeat; }
+  .fig b { display: block; font-size: 15px; font-weight: 600; margin: 12px 4px 0; letter-spacing: -.015em; }
+  .fig small { display: block; color: var(--ink2); font-size: 12.5px; margin: 2px 4px 0; }
+
+  /* data */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .card { border-radius: 24px; padding: 22px 22px 18px; display: flex; flex-direction: column; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s; }
   .card:hover { transform: translateY(-3px); background: var(--glass2); }
   .tag { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
-  .card h2 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 8px; }
-  .card p { color: var(--ink2); font-size: 15px; margin: 0 0 16px; flex: 1; }
-  .meta { font-size: 13px; color: var(--ink2); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+  .card h4 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 6px; }
+  .card p { color: var(--ink2); font-size: 14.5px; margin: 0 0 14px; flex: 1; }
+  .meta { font-size: 12.5px; color: var(--ink2); margin-bottom: 12px; font-variant-numeric: tabular-nums; }
   .row { display: flex; gap: 8px; }
   .btn { appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none;
-         border-radius: 980px; padding: 8px 16px; transition: transform .2s, opacity .2s; }
+         border-radius: 980px; padding: 8px 16px; transition: transform .2s; display: inline-block; }
   .btn:active { transform: scale(.96); }
   .btn.primary { background: var(--accent); color: #fff; }
   .btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  .btn:focus-visible, nav a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
 
-  dialog { width: min(920px, calc(100% - 24px)); max-height: 82vh; border-radius: 26px; padding: 0; color: var(--ink); }
-  dialog::backdrop { background: rgba(0,0,0,.25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  dialog[open] { animation: rise .35s cubic-bezier(.2,.8,.2,1); }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-  .dh { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); }
-  .dh h3 { margin: 0; font-size: 19px; font-weight: 600; }
-  .db { overflow: auto; max-height: calc(82vh - 66px); padding: 6px 22px 22px; }
+  dialog { width: min(1100px, calc(100% - 24px)); max-height: 88vh; border-radius: 26px; padding: 0; color: var(--ink); }
+  dialog::backdrop { background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  dialog[open] { animation: rise .4s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+  .dh { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .dh h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  .db { overflow: auto; max-height: calc(88vh - 64px); padding: 6px 20px 20px; }
+  .db img { display: block; width: 100%; height: auto; border-radius: 14px; background: #fff; margin-top: 14px; }
   .cols { color: var(--ink2); font-size: 14px; margin: 14px 0; }
   table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   th, td { padding: 7px 12px; text-align: right; border-bottom: 1px solid var(--line); }
   th { position: sticky; top: 0; background: var(--glass2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font-weight: 600; }
   th:first-child, td:first-child { text-align: left; }
 
-  footer { text-align: center; color: var(--ink2); font-size: 13px; margin-top: 64px; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  footer { text-align: center; color: var(--ink2); font-size: 13px; margin-top: 96px; }
   footer a { color: var(--accent); text-decoration: none; }
 </style>
 </head>
@@ -89,76 +151,387 @@
 
 <nav class="glass" aria-label="Site">
   <b>InFlow Visco</b>
-  <span><a href="#data">Data</a><a href="https://github.com/AC-Formulations-SDL5/Inline_Flow">GitHub</a></span>
+  <span><a href="#explore">Explore</a><a href="#figures">Figures</a><a href="#data">Data</a><a href="https://github.com/AC-Formulations-SDL5/Inline_Flow">GitHub</a></span>
 </nav>
 
 <main>
-  <header>
-    <p class="eyebrow">Data</p>
-    <h1>A Peristaltic Pump That Reads the Rheology of the Liquid It Moves</h1>
-    <p class="lede">The per-recording tables behind the figures and tables of the article. Preview each one here or download it as CSV.</p>
+  <header class="hero">
+    <p class="eyebrow">InFlow Visco</p>
+    <h1>A peristaltic pump that <span class="grad">reads the rheology</span> of the liquid it moves.</h1>
+    <p class="lede">Each roller stroke leaves a pulse in the flow. The thicker the liquid, the more the tube and line smooth it. Pick a viscosity and watch the measured pulse change.</p>
+
+    <div class="pulse glass">
+      <svg id="wave" viewBox="0 0 960 220" role="img" aria-label="Measured flow pulse of the four-roller pump at the selected viscosity"></svg>
+      <div class="cap">
+        <p id="wave-cap">Measured cycle of the four-roller pump</p>
+        <div class="seg" id="wave-seg" role="group" aria-label="Viscosity"></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat glass reveal"><small>Predict mode</small><b>83%</b><span>unseen Newtonian oils placed in 4,000 cP ranges</span></div>
+      <div class="stat glass reveal"><small>Predict mode</small><b>×6.3</b><span>consistency ranges for shear-thinning PEG, 77% accuracy</span></div>
+      <div class="stat glass reveal"><small>Detect mode</small><b>0.28 wt%</b><span>where Carbopol 980 stops pumping as a liquid</span></div>
+      <div class="stat glass reveal"><small>Detect mode</small><b>26.8 °C</b><span>Poloxamer 407 gelation, read from flow alone</span></div>
+    </div>
   </header>
 
-  <section id="data" class="grid" aria-label="Datasets"></section>
+  <section id="explore" class="reveal">
+    <div class="head">
+      <p class="eyebrow">Explore</p>
+      <h2>The data, live.</h2>
+      <p class="lede">Every chart is drawn in your browser from the CSV files below. Hover for values, and tap a legend entry to hide a series.</p>
+    </div>
+    <div class="explorer glass">
+      <div class="tabs"><div class="seg" id="tabs" role="group" aria-label="Chart"></div></div>
+      <div class="ctrl"><div><h3 id="c-title"></h3><p class="sub" id="c-sub"></p></div><div class="right" id="c-opts"></div></div>
+      <div class="legend" id="c-legend"></div>
+      <div class="plot" id="plot"><div class="tip glass" id="tip"></div></div>
+      <p class="note" id="c-note"></p>
+    </div>
+  </section>
+
+  <section id="figures" class="reveal">
+    <div class="head">
+      <p class="eyebrow">Figures</p>
+      <h2>The article at a glance.</h2>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="data" class="reveal">
+    <div class="head">
+      <p class="eyebrow">Data</p>
+      <h2>Download the tables.</h2>
+      <p class="lede">One row per sensor recording, behind each figure and table of the article.</p>
+    </div>
+    <div class="grid" id="cards"></div>
+  </section>
 
   <footer>Acceleration Consortium, University of Toronto · <a href="https://github.com/AC-Formulations-SDL5/Inline_Flow">Repository</a></footer>
 </main>
 
 <dialog id="dlg" class="glass" aria-labelledby="dlg-title">
-  <div class="dh"><h3 id="dlg-title"></h3><button class="btn ghost" id="close" type="button">Close</button></div>
-  <div class="db"><p class="cols" id="dlg-cols"></p><div id="dlg-table"></div></div>
+  <div class="dh"><h3 id="dlg-title"></h3><div class="row" id="dlg-nav"></div></div>
+  <div class="db" id="dlg-body"></div>
 </dialog>
 
 <script>
+"use strict";
+// ---------------------------------------------------------------- data
+const cache = {};
+function csv(id) {
+  return cache[id] ??= fetch(`data/${id}.csv`).then(r => r.text()).then(t => {
+    const [h, ...rows] = t.trim().split(/\r?\n/).map(l => l.split(","));
+    return { head: h, raw: [h, ...rows], rows: rows.map(r => Object.fromEntries(h.map((k, i) => [k, r[i] === "" || isNaN(+r[i]) ? (r[i] === "True" ? true : r[i] === "False" ? false : r[i]) : +r[i]]))) };
+  });
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = (v, d = 2) => Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en") : (+v.toPrecision(3)).toLocaleString("en", { maximumFractionDigits: d });
+
+// sequential blue ramp, light to dark (reversed on dark surfaces so more = brighter)
+function ramp(t) {
+  const a = dark.matches ? [31, 86, 160] : [128, 178, 236], b = dark.matches ? [207, 228, 255] : [14, 52, 112];
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+}
+
+// ---------------------------------------------------------------- hero pulse
+const VISC = ["1", "500", "1000", "5000", "12500"];
+let cycles = {}, cur = null, target = null, phase = 0, waveEl = $("wave");
+csv("pump_cycles").then(({ rows }) => {
+  for (const v of VISC) cycles[v] = rows.filter(r => String(r.viscosity_cP) === v).map(r => r.flow_normalized);
+  cur = cycles["1"].slice(); target = cycles["1"];
+  const seg = $("wave-seg");
+  for (const v of VISC) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = `${(+v).toLocaleString("en")} cP`; b.setAttribute("aria-pressed", v === "1");
+    b.onclick = () => { target = cycles[v]; [...seg.children].forEach(x => x.setAttribute("aria-pressed", x === b)); };
+    seg.appendChild(b);
+  }
+  requestAnimationFrame(tick);
+});
+function tick() {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (let i = 0; i < cur.length; i++) cur[i] += (target[i] - cur[i]) * (still ? 1 : 0.08);
+  if (!still) phase = (phase + 0.0022) % 1;
+  drawWave();
+  requestAnimationFrame(tick);
+}
+function drawWave() {
+  const W = 960, H = 220, n = cur.length, cyc = 3.4, pts = [];
+  const lo = -0.05, hi = 1.05;
+  for (let i = 0; i <= 340; i++) {
+    const u = i / 340 * cyc + phase, k = (u % 1) * (n - 1), j = Math.floor(k), f = k - j;
+    const y = cur[j] * (1 - f) + cur[Math.min(j + 1, n - 1)] * f;
+    pts.push([i / 340 * W, H - 18 - (y - lo) / (hi - lo) * (H - 36)]);
+  }
+  const d = "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L");
+  waveEl.innerHTML = `<defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#2a78d6"/><stop offset=".55" stop-color="#7b61ff"/><stop offset="1" stop-color="#1baf7a"/></linearGradient>
+    <linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b61ff" stop-opacity=".22"/><stop offset="1" stop-color="#7b61ff" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d}L${W},${H}L0,${H}Z" fill="url(#wf)"/><path d="${d}" fill="none" stroke="url(#wg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+// ---------------------------------------------------------------- chart engine (SVG, no dependencies)
+function nice(lo, hi, n = 5) {
+  const step0 = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(step0)), e = step0 / p;
+  const step = (e >= 5 ? 10 : e >= 2 ? 5 : e >= 1 ? 2 : 1) * p, out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+function logTicks(lo, hi) {
+  const out = [];
+  for (let k = Math.floor(Math.log10(lo)); k <= Math.ceil(Math.log10(hi)); k++)
+    for (const m of (Math.log10(hi / lo) < 2.2 ? [1, 2, 5] : [1])) { const v = m * 10 ** k; if (v >= lo * 0.999 && v <= hi * 1.001) out.push(v); }
+  return out;
+}
+function scale(ax, a, b) {
+  const f = ax.log ? Math.log10 : x => x, l = f(ax.min), h = f(ax.max);
+  return v => a + (f(v) - l) / (h - l) * (b - a);
+}
+
+function chart(o) {
+  const host = $("plot"), tip = $("tip"), W = 900, H = 420, m = { l: 66, r: 22, t: 16, b: 52 };
+  const X = scale(o.x, m.l, W - m.r), Y = scale(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : nice(o.x.min, o.x.max, 6));
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : nice(o.y.min, o.y.max, 5));
+  let g = "";
+  for (const b of o.bands || []) {
+    g += `<rect x="${X(b.x0)}" y="${m.t}" width="${X(b.x1) - X(b.x0)}" height="${H - m.b - m.t}" fill="${b.color}" opacity="${b.opacity ?? .12}" rx="6"/>`;
+    if (b.label) g += `<text x="${(X(b.x0) + X(b.x1)) / 2}" y="${m.t + 14}" text-anchor="middle" style="fill:${b.ink || b.color};font-weight:600">${esc(b.label)}</text>`;
+  }
+  for (const v of yt) g += `<line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 10}" y="${Y(v) + 4}" text-anchor="end">${(o.y.fmt || fmt)(v)}</text>`;
+  for (const v of xt) g += `<text x="${X(v)}" y="${H - m.b + 20}" text-anchor="middle">${(o.x.fmt || fmt)(v)}</text>`;
+  g += `<line class="ax" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/>`;
+  g += `<text class="axl" x="${(m.l + W - m.r) / 2}" y="${H - 10}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  g += `<text class="axl" transform="translate(16 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  for (const r of o.vlines || []) {
+    g += `<line x1="${X(r.x)}" x2="${X(r.x)}" y1="${m.t}" y2="${H - m.b}" stroke="${r.color}" stroke-width="2" ${r.dash ? 'stroke-dasharray="5 5"' : ""}/>`;
+    if (r.label) g += `<text x="${X(r.x) + 6}" y="${m.t + 32}" style="fill:${r.color};font-weight:600">${esc(r.label)}</text>`;
+  }
+  const surf = css("--surface");
+  o.series.forEach((s, i) => {
+    if (s.hidden) return;
+    const P = s.pts.filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]));
+    let d = "";
+    if (s.kind === "step") P.forEach((p, k) => d += k ? `H${X(p[0]).toFixed(1)}V${Y(p[1]).toFixed(1)}` : `M${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`);
+    else if (s.kind !== "dots") d = "M" + P.map(p => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("L");
+    g += `<g class="s" data-i="${i}">`;
+    if (d) g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2}" stroke-linecap="round" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="6 5"' : ""}/>`;
+    if (s.kind === "dots") for (const p of P) g += `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${s.r || 4}" fill="${s.color}" fill-opacity="${s.alpha ?? .75}" stroke="${surf}" stroke-width="1.5"/>`;
+    g += `</g>`;
+  });
+  g += `<circle id="focus" r="6" fill="none" stroke-width="2.5" opacity="0"/><rect id="hit" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>`;
+  host.querySelector("svg")?.remove();
+  host.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria)}">${g}</svg>`);
+  const svg = host.querySelector("svg"), focus = svg.querySelector("#focus"), groups = [...svg.querySelectorAll(".s")];
+  const all = [];
+  o.series.forEach((s, i) => { if (!s.hidden && !s.nohover) s.pts.forEach(p => Number.isFinite(p[0]) && Number.isFinite(p[1]) && all.push([X(p[0]), Y(p[1]), i, p])); });
+  function move(ev) {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    let best = null, bd = Infinity;
+    for (const a of all) { const dd = (a[0] - q.x) ** 2 * (o.xOnly ? 1 : 1) + (a[1] - q.y) ** 2 * (o.xOnly ? 0.02 : 1); if (dd < bd) { bd = dd; best = a; } }
+    if (!best) return;
+    const s = o.series[best[2]];
+    focus.setAttribute("cx", best[0]); focus.setAttribute("cy", best[1]); focus.setAttribute("stroke", s.color); focus.setAttribute("opacity", 1);
+    if (o.series.length > 1) groups.forEach(gr => gr.style.opacity = +gr.dataset.i === best[2] || o.series[+gr.dataset.i].nohover ? 1 : .22);
+    const r = svg.getBoundingClientRect(), hr = host.getBoundingClientRect();
+    tip.innerHTML = o.tip(s, best[3]);
+    tip.style.left = Math.min(Math.max(best[0] / W * r.width + r.left - hr.left, 90), hr.width - 90) + "px";
+    tip.style.top = best[1] / H * r.height + r.top - hr.top + "px";
+    tip.classList.add("on");
+  }
+  function leave() { tip.classList.remove("on"); focus.setAttribute("opacity", 0); groups.forEach(gr => gr.style.opacity = 1); }
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move); svg.addEventListener("pointerleave", leave);
+}
+
+function legend(series, redraw) {
+  const L = $("c-legend"); L.innerHTML = "";
+  series.forEach(s => {
+    if (s.nolegend) return;
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.setAttribute("aria-pressed", !s.hidden);
+    b.innerHTML = `<i style="background:${s.color}"></i>${esc(s.name)}`;
+    b.onclick = () => { s.hidden = !s.hidden; b.setAttribute("aria-pressed", !s.hidden); redraw(); };
+    L.appendChild(b);
+  });
+}
+function options(groups) {
+  const box = $("c-opts"); box.innerHTML = "";
+  for (const [vals, get, set] of groups) {
+    const seg = document.createElement("div"); seg.className = "seg"; seg.setAttribute("role", "group");
+    for (const [v, label] of vals) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", get() === v);
+      b.onclick = () => { set(v); [...seg.children].forEach(x => x.setAttribute("aria-pressed", x === b)); };
+      seg.appendChild(b);
+    }
+    box.appendChild(seg);
+  }
+}
+function head(t, s, n) { $("c-title").textContent = t; $("c-sub").textContent = s; $("c-note").textContent = n || ""; }
+
+// ---------------------------------------------------------------- the four views
+const VIEWS = {
+  async cycles() {
+    const { rows } = await csv("pump_cycles");
+    const series = VISC.map((v, i) => ({ name: `${(+v).toLocaleString("en")} cP`, color: ramp(i / 4),
+      pts: rows.filter(r => String(r.viscosity_cP) === v).map(r => [r.cycle_phase, r.flow_normalized]) }));
+    head("One pump cycle, five viscosities", "Measured outlet flow over one roller period of the four-roller pump", "Thicker liquids round off the pulse. This smoothing is the signal the pump reads (Figure 3).");
+    $("c-opts").innerHTML = "";
+    const draw = () => chart({ aria: "Pump cycle flow against phase for five viscosities", series, x: { label: "Cycle phase", min: 0, max: 1 },
+      y: { label: "Flow (normalized)", min: -0.1, max: 1.1 }, tip: (s, p) => `<b>${s.name}</b><br>phase ${fmt(p[0])} · flow ${fmt(p[1])}` });
+    legend(series, draw); draw();
+  },
+  async peg() {
+    const { rows } = await csv("peg_formulations");
+    const lk = rows.map(r => Math.log10(r["K_Pa_s^n"])), lo = Math.min(...lk), hi = Math.max(...lk);
+    const series = rows.sort((a, b) => a["K_Pa_s^n"] - b["K_Pa_s^n"]).map(r => ({ name: r.formulation.replace(/_PEG$/, "").replace(/_/g, " "), K: r["K_Pa_s^n"], n: r.n,
+      color: ramp((Math.log10(r["K_Pa_s^n"]) - lo) / (hi - lo)), pts: Array.from({ length: 41 }, (_, i) => { const g = 10 ** (i / 20); return [g, r["K_Pa_s^n"] * g ** (r.n - 1)]; }) }));
+    head("Thirteen shear-thinning PEG solutions", "Power-law flow curves, η = K γ̇ⁿ⁻¹, coloured by consistency K", "Shaded: the shear rates of the reference viscometry, 10 to 46 s⁻¹ (Table 2, Figure 5).");
+    $("c-opts").innerHTML = "";
+    $("c-legend").innerHTML = `<span class="ramp">K 1.1 <i style="background:linear-gradient(90deg,${ramp(0)},${ramp(1)})"></i> 217 Pa·sⁿ</span>`;
+    chart({ aria: "PEG flow curves", series, bands: [{ x0: 10, x1: 46, color: css("--accent"), opacity: .09, label: "measured", ink: css("--ink2") }],
+      x: { label: "Shear rate (s⁻¹)", min: 1, max: 100, log: true }, y: { label: "Viscosity (Pa·s)", min: 0.3, max: 300, log: true },
+      tip: (s, p) => `<b>${esc(s.name)}</b><br>K ${fmt(s.K)} Pa·sⁿ · n ${fmt(s.n)}<br>${fmt(p[0])} s⁻¹ → ${fmt(p[1])} Pa·s` });
+  },
+  async stream() {
+    const { rows } = await csv("mixing_stream");
+    const per = {}; rows.forEach(r => (per[r.step] ??= []).push(r));
+    const ref = [], inl = [];
+    Object.values(per).forEach(ws => ws.sort((a, b) => a.window - b.window).forEach((r, k) => {
+      const x = r.step + 1 + (k + 0.5) / ws.length - 0.5;
+      ref.push([x, r.reference_viscosity_cP, r]); inl.push([x, 10 ** r.inline_log10_viscosity, r]);
+    }));
+    const series = [
+      { name: "Reference", color: css("--ink2"), kind: "line", width: 2.5, pts: ref },
+      { name: "Inline (pump)", color: css("--blue"), kind: "dots", r: 3.6, pts: inl }];
+    const vs = [...ref, ...inl].map(p => p[1]);
+    head("A robotic mixing run, read while it dispensed", "Reference and inline viscosity for each window of the run", "Each dot is one four-cycle window; the line is the blend's reference viscosity (Figure 6).");
+    $("c-opts").innerHTML = "";
+    const draw = () => chart({ aria: "Reference and inline viscosity across the mixing run", series, x: { label: "Mixing step", min: 0.4, max: Math.max(...rows.map(r => r.step)) + 1.6, ticks: [1, 5, 10, 15, 20, 25] },
+      y: { label: "Viscosity (cP)", min: Math.min(...vs) / 1.25, max: Math.max(...vs) * 1.25, log: true },
+      tip: (s, p) => `<b>Step ${p[2].step + 1}</b> · window ${p[2].window + 1}<br>reference ${fmt(p[2].reference_viscosity_cP)} cP<br>inline ${fmt(10 ** p[2].inline_log10_viscosity)} cP` });
+    legend(series, draw); draw();
+  },
+  async detect() {
+    const [cb, px, th] = await Promise.all([csv("carbopol_recordings"), csv("poloxamer_recordings"), csv("transition_thresholds")]);
+    const NAMES = { perm_entropy: "Signal order", delivery_rel: "Delivery", backflow_depth: "Backflow", a1_rel: "Pulsation", frac_frozen: "Frozen flow" };
+    const LONG = { perm_entropy: "Permutation entropy", delivery_rel: "Relative delivery", backflow_depth: "Backflow depth", a1_rel: "Pulsation depth", frac_frozen: "Frozen fraction" };
+    const st = VIEWS._detect ??= { mat: "carbopol", ind: "perm_entropy" };
+    const draw = () => {
+      const C = st.mat === "carbopol", rows = (C ? cb : px).rows, xk = C ? "concentration_wt%" : "temperature_C";
+      if (C && st.ind === "frac_frozen") st.ind = "perm_entropy";
+      const t = th.rows.find(r => r.material === st.mat && r.indicator === st.ind);
+      const jit = r => ((r.sensor * 7 + r.rpm * 13 + r.run * 3) % 11 - 5) / 5 * (C ? 0.006 : 0.28);
+      const use = rows.filter(r => Number.isFinite(r[st.ind]) && (!C || st.ind === "delivery_rel" || r.flowing));
+      const pts = use.map(r => [r[xk] + jit(r), r[st.ind], r]);
+      const xs = C ? [0.1, 0.4] : [20, 29], ys = pts.map(p => p[1]);
+      const ylo = Math.min(...ys), yhi = Math.max(...ys), pad = (yhi - ylo) * 0.08;
+      const hinge = x => t.intercept + t.slope_before * x + (t.slope_after - t.slope_before) * Math.max(0, x - t.threshold);
+      const fit = Array.from({ length: 61 }, (_, i) => { const x = xs[0] + (xs[1] - xs[0]) * i / 60; return [x, hinge(x)]; });
+      const col = C ? css("--blue") : css("--orange");
+      const series = [{ name: "Recordings", color: col, kind: "dots", r: 3.6, alpha: .6, pts },
+        { name: "Two-segment fit", color: css("--ink"), width: 2, pts: fit, nohover: true }];
+      const unit = C ? " wt%" : " °C", tf = v => C ? v.toFixed(2) : v.toFixed(1);
+      const bands = [{ x0: t.ci95_low, x1: t.ci95_high, color: col, opacity: .12 }];
+      if (!C) bands.unshift({ x0: 25.1, x1: 27.8, color: css("--aqua"), opacity: .1, label: "viscometer onset to gel", ink: css("--aqua") });
+      head(C ? "Carbopol 980 across concentration" : "Poloxamer 407 across temperature",
+        `${LONG[st.ind]} of every recording, with a two-segment fit and its 95% interval`,
+        `Break at ${tf(t.threshold)}${unit} (95% CI ${tf(t.ci95_low)} to ${tf(t.ci95_high)}${unit}). No reference liquid or calibration is used (Figure 7).`);
+      chart({ aria: `${LONG[st.ind]} against ${C ? "concentration" : "temperature"}`, series, bands,
+        vlines: [{ x: t.threshold, color: col, label: `break ${tf(t.threshold)}${unit}` }],
+        x: { label: C ? "Carbopol concentration (wt%)" : "Sample temperature (°C)", min: C ? 0.08 : 19.2, max: C ? 0.42 : 29.8,
+             ticks: C ? [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4] : [20, 23, 25, 27, 29], fmt: v => C ? v.toFixed(2) : v },
+        y: { label: LONG[st.ind], min: ylo - pad, max: yhi + pad },
+        tip: (s, p) => `<b>${C ? p[2][xk] + " wt%" : p[2][xk] + " °C"}</b> · sensor ${p[2].sensor} · ${p[2].rpm} rpm<br>${LONG[st.ind]} ${fmt(p[1])}` });
+      $("c-legend").innerHTML = `<span class="ramp"><i style="width:10px;height:10px;border-radius:50%;background:${col}"></i>recording</span><span class="ramp"><i style="width:18px;height:2px;background:${css("--ink")}"></i>fit</span><span class="ramp"><i style="width:18px;height:10px;background:${col};opacity:.25"></i>95% CI</span>`;
+      opts();
+    };
+    const opts = () => options([
+      [[["carbopol", "Carbopol"], ["poloxamer", "Poloxamer"]], () => st.mat, v => { st.mat = v; draw(); }],
+      [Object.keys(NAMES).filter(k => st.mat === "poloxamer" || k !== "frac_frozen").map(k => [k, NAMES[k]]), () => st.ind, v => { st.ind = v; draw(); }]]);
+    draw();
+  }
+};
+const TABS = [["cycles", "Pulse"], ["peg", "Flow curves"], ["stream", "Mixing run"], ["detect", "Transitions"]];
+const h = (location.hash.match(/^#explore-(\w+)$/) || [])[1];
+let view = TABS.some(t => t[0] === h) ? h : "cycles";
+const tabs = $("tabs");
+for (const [k, label] of TABS) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", k === view);
+  b.onclick = () => { view = k; [...tabs.children].forEach(x => x.setAttribute("aria-pressed", x === b)); $("tip").classList.remove("on"); VIEWS[k](); };
+  tabs.appendChild(b);
+}
+VIEWS[view]();
+dark.addEventListener("change", () => VIEWS[view]());
+
+// ---------------------------------------------------------------- figures
+const FIGS = [
+  ["A pump that senses its liquid", "Concept, heart–pump analogy and the two modes"],
+  ["Inline rheology on a liquid handler", "The platform and its three flow sensors"],
+  ["Viscosity sets one time constant", "Low-pass model and measured harmonics"],
+  ["Classifying unseen Newtonian blends", "Descriptors, standardization and accuracy"],
+  ["Classifying unseen shear-thinning PEG", "Flow curves, consistency and confusion matrix"],
+  ["Monitoring a 29-step mixing run", "Reference against inline, step by step"],
+  ["Transitions from the flow signal alone", "Carbopol 980 and Poloxamer 407"],
+  ["Resolution and positioning", "Accuracy against class number and capabilities"]];
+const dlg = $("dlg");
+let figAt = -1;
+function showFig(i) {
+  figAt = (i + FIGS.length) % FIGS.length;
+  $("dlg-title").textContent = `Figure ${figAt + 1} · ${FIGS[figAt][0]}`;
+  $("dlg-nav").innerHTML = `<button class="btn ghost" type="button" data-d="-1" aria-label="Previous figure">‹</button><button class="btn ghost" type="button" data-d="1" aria-label="Next figure">›</button><button class="btn ghost" type="button" data-d="0">Close</button>`;
+  $("dlg-body").innerHTML = `<img src="figures/figure${figAt + 1}.png" alt="Figure ${figAt + 1}: ${esc(FIGS[figAt][0])}">`;
+  if (!dlg.open) dlg.showModal();
+}
+$("dlg-nav").addEventListener("click", e => { const d = e.target.dataset.d; if (d === "0") dlg.close(); else if (d) showFig(figAt + +d); });
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => figAt = -1);
+document.addEventListener("keydown", e => { if (dlg.open && figAt >= 0 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) showFig(figAt + (e.key === "ArrowRight" ? 1 : -1)); });
+FIGS.forEach(([t, s], i) => {
+  const b = document.createElement("button");
+  b.className = "fig glass"; b.type = "button";
+  b.innerHTML = `<div class="im" style="background-image:url(figures/figure${i + 1}.png)" role="img" aria-label="Figure ${i + 1} preview"></div><b>Figure ${i + 1} · ${esc(t)}</b><small>${esc(s)}</small>`;
+  b.onclick = () => showFig(i);
+  $("gallery").appendChild(b);
+});
+
+// ---------------------------------------------------------------- data cards
 const SETS = [
   ["pump_cycles", "Physics", "Pump cycles", "One measured cycle of the four-roller pump at five viscosities, normalized in phase and flow.", "Figure 3"],
   ["newtonian_recordings", "Predict mode", "Newtonian blends", "Signal descriptors of every sensor recording, with the reference viscosity of each blend.", "Figure 4"],
   ["peg_formulations", "Predict mode", "PEG formulations", "Power-law consistency K and flow index n of the thirteen PEG solutions.", "Table 2"],
   ["peg_recordings", "Predict mode", "PEG recordings", "Signal descriptors of every PEG sensor recording, by formulation, run, sensor and pump speed.", "Figure 5"],
-  ["mixing_stream", "Predict mode", "Mixing run", "Reference and inline viscosity for each window of the 29-step robotic mixing run.", "Figure 6, Figures S5–S6"],
-  ["carbopol_recordings", "Detect mode", "Carbopol 980", "Transition indicators of every recording across concentration and pump speed.", "Figure 7, Figure S7"],
-  ["poloxamer_recordings", "Detect mode", "Poloxamer 407", "Transition indicators of every recording across temperature and pump speed.", "Figure 7, Figure S9"],
-  ["poloxamer_reference", "Reference", "Poloxamer 407 viscometry", "Rotational viscometry of the Poloxamer solution against temperature.", "Figure S8"],
-];
-
-const grid = document.getElementById("data");
-const cache = {};
-const parse = t => t.trim().split(/\r?\n/).map(l => l.split(","));
-
-async function load(id) {
-  if (!cache[id]) cache[id] = fetch(`data/${id}.csv`).then(r => r.text()).then(parse);
-  return cache[id];
-}
-
+  ["mixing_stream", "Predict mode", "Mixing run", "Reference and inline viscosity for each window of the 29-step robotic mixing run.", "Figure 6"],
+  ["carbopol_recordings", "Detect mode", "Carbopol 980", "Transition indicators of every recording across concentration and pump speed.", "Figure 7"],
+  ["poloxamer_recordings", "Detect mode", "Poloxamer 407", "Transition indicators of every recording across temperature and pump speed.", "Figure 7"],
+  ["transition_thresholds", "Detect mode", "Break points", "Two-segment fit and 95% interval of each transition indicator.", "Figure 7"],
+  ["poloxamer_reference", "Reference", "Poloxamer 407 viscometry", "Rotational viscometry of the Poloxamer solution against temperature.", "Figure S8"]];
 for (const [id, tag, name, desc, used] of SETS) {
   const c = document.createElement("article");
   c.className = "card glass";
-  c.innerHTML = `<span class="tag">${tag}</span><h2>${name}</h2><p>${desc}</p>
-    <div class="meta" id="m-${id}">${used}</div>
-    <div class="row"><button class="btn ghost" type="button">Preview</button>
-    <a class="btn primary" href="data/${id}.csv" download>Download CSV</a></div>`;
+  c.innerHTML = `<span class="tag">${tag}</span><h4>${name}</h4><p>${desc}</p><div class="meta" id="m-${id}">${used}</div>
+    <div class="row"><button class="btn ghost" type="button">Preview</button><a class="btn primary" href="data/${id}.csv" download>Download CSV</a></div>`;
   c.querySelector("button").onclick = () => preview(id, name);
-  grid.appendChild(c);
-  load(id).then(rows => {
-    document.getElementById(`m-${id}`).textContent = `${used} · ${rows.length - 1} rows · ${rows[0].length} columns`;
-  }).catch(() => {});
+  $("cards").appendChild(c);
+  csv(id).then(d => $(`m-${id}`).textContent = `${used} · ${d.rows.length} rows · ${d.head.length} columns`).catch(() => {});
 }
-
-const dlg = document.getElementById("dlg");
-document.getElementById("close").onclick = () => dlg.close();
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-
 async function preview(id, name) {
-  const rows = await load(id);
-  const n = Math.min(rows.length, 41);
-  document.getElementById("dlg-title").textContent = name;
-  document.getElementById("dlg-cols").textContent = `First ${n - 1} of ${rows.length - 1} rows. Download the CSV for the full table.`;
-  const esc = s => s.replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
-  const head = `<tr>${rows[0].map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr>`;
-  const body = rows.slice(1, n).map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("");
-  document.getElementById("dlg-table").innerHTML = `<table>${head}${body}</table>`;
-  dlg.showModal();
+  const { raw } = await csv(id), n = Math.min(raw.length, 41);
+  $("dlg-title").textContent = name;
+  $("dlg-nav").innerHTML = `<a class="btn primary" href="data/${id}.csv" download>Download</a><button class="btn ghost" type="button" data-d="0">Close</button>`;
+  $("dlg-body").innerHTML = `<p class="cols">First ${n - 1} of ${raw.length - 1} rows.</p><table><tr>${raw[0].map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr>` +
+    raw.slice(1, n).map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("") + `</table>`;
+  if (!dlg.open) dlg.showModal();
 }
+
+// ---------------------------------------------------------------- reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>

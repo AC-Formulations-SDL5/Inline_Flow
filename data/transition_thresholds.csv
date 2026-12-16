@@ -1,0 +1,10 @@
+material,indicator,threshold,ci95_low,ci95_high,intercept,slope_before,slope_after
+carbopol,backflow_depth,0.3,0.15,0.35,-0.126878,5.1298,-1.46211
+carbopol,a1_rel,0.35,0.15,0.35,0.546525,4.33864,-4.55333
+carbopol,perm_entropy,0.28,0.169938,0.3475,0.964086,-0.457405,-1.48894
+carbopol,delivery_rel,0.1875,0.1675,0.325,0.576879,4.24635,-4.42321
+poloxamer,delivery_rel,27,23,27,1.05414,-0.0141227,-0.117531
+poloxamer,perm_entropy,26.8375,25.9474,27,0.770447,-0.000493718,-0.0672579
+poloxamer,backflow_depth,24.125,23,27,-3.51819,0.209465,-0.157902
+poloxamer,a1_rel,23,23,27,-0.606903,0.0797808,0.112721
+poloxamer,frac_frozen,27,23,27,0.193424,-0.0024744,0.0618423
