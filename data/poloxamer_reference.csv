@@ -1,0 +1,8 @@
+formulation,set_temperature_C,measured_temperature_C,speed_rpm,shear_rate_1/s,viscosity_cP,torque_%,shear_stress_dyne/cm2,accuracy_cP
+17%poloxamer,20,23.4,60,120,97.57,5.9,117.1,16.54
+17%poloxamer,21,24.3,60,120,117.4,7.1,140.9,16.54
+17%poloxamer,22,24.7,60,120,147.2,8.9,176.6,16.54
+17%poloxamer,23,25.2,60,120,173.6,10.5,208.4,16.54
+17%poloxamer,24,26.2,60,120,600.3,36.3,720.3,16.54
+17%poloxamer,25,26.8,60,120,1187,71.8,1425,16.54
+17%poloxamer,26,27.8,60,120,-,>100,-,16.54

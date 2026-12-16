@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InFlow Visco · Data</title>
+<meta name="description" content="Data for A Peristaltic Pump That Reads the Rheology of the Liquid It Moves.">
+<style>
+  :root {
+    --ink: #1d1d1f; --ink2: #6e6e73; --line: rgba(255,255,255,.55); --glass: rgba(255,255,255,.42);
+    --glass2: rgba(255,255,255,.62); --shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 20px 50px -20px rgba(30,40,80,.25);
+    --accent: #0071e3; --bg: #f5f5f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f5f5f7; --ink2: #a1a1a6; --line: rgba(255,255,255,.14); --glass: rgba(40,40,46,.45);
+      --glass2: rgba(60,60,68,.55); --shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 20px 50px -20px rgba(0,0,0,.6);
+      --accent: #2997ff; --bg: #000;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg);
+    font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; letter-spacing: -.01em;
+  }
+  /* soft liquid light behind the glass */
+  .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; filter: blur(70px) saturate(140%); opacity: .75; }
+  .blobs i { position: absolute; border-radius: 50%; animation: drift 26s ease-in-out infinite alternate; }
+  .blobs i:nth-child(1) { width: 46vw; height: 46vw; left: -8vw; top: -10vw; background: #7cc4ff; }
+  .blobs i:nth-child(2) { width: 38vw; height: 38vw; right: -6vw; top: 18vh; background: #c6b6ff; animation-duration: 32s; }
+  .blobs i:nth-child(3) { width: 40vw; height: 40vw; left: 30vw; bottom: -18vw; background: #8ff0d0; animation-duration: 38s; }
+  @media (prefers-color-scheme: dark) { .blobs { opacity: .38; } }
+  @keyframes drift { to { transform: translate3d(6vw, 4vh, 0) scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .blobs i { animation: none; } * { transition: none !important; } }
+
+  .glass {
+    background: var(--glass); border: 1px solid var(--line); box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+  }
+  nav { position: sticky; top: 12px; z-index: 5; margin: 12px auto 0; width: min(980px, calc(100% - 24px));
+        border-radius: 18px; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+  nav b { font-weight: 600; letter-spacing: -.02em; }
+  nav a { color: var(--ink2); text-decoration: none; margin-left: 18px; }
+  nav a:hover { color: var(--ink); }
+
+  main { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 72px 0 96px; }
+  header { text-align: center; margin-bottom: 56px; }
+  .eyebrow { color: var(--ink2); font-size: 15px; font-weight: 500; margin: 0 0 12px; }
+  h1 { font: 600 clamp(34px, 6vw, 56px)/1.07 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+       letter-spacing: -.03em; margin: 0 auto; max-width: 820px; }
+  .lede { color: var(--ink2); font-size: clamp(17px, 2.2vw, 21px); max-width: 640px; margin: 20px auto 0; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  .card { border-radius: 26px; padding: 24px 24px 20px; display: flex; flex-direction: column; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s; }
+  .card:hover { transform: translateY(-3px); background: var(--glass2); }
+  .tag { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+  .card h2 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 8px; }
+  .card p { color: var(--ink2); font-size: 15px; margin: 0 0 16px; flex: 1; }
+  .meta { font-size: 13px; color: var(--ink2); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+  .row { display: flex; gap: 8px; }
+  .btn { appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none;
+         border-radius: 980px; padding: 8px 16px; transition: transform .2s, opacity .2s; }
+  .btn:active { transform: scale(.96); }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .btn:focus-visible, nav a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+
+  dialog { width: min(920px, calc(100% - 24px)); max-height: 82vh; border-radius: 26px; padding: 0; color: var(--ink); }
+  dialog::backdrop { background: rgba(0,0,0,.25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  dialog[open] { animation: rise .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  .dh { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+  .dh h3 { margin: 0; font-size: 19px; font-weight: 600; }
+  .db { overflow: auto; max-height: calc(82vh - 66px); padding: 6px 22px 22px; }
+  .cols { color: var(--ink2); font-size: 14px; margin: 14px 0; }
+  table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th, td { padding: 7px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+  th { position: sticky; top: 0; background: var(--glass2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font-weight: 600; }
+  th:first-child, td:first-child { text-align: left; }
+
+  footer { text-align: center; color: var(--ink2); font-size: 13px; margin-top: 64px; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="glass" aria-label="Site">
+  <b>InFlow Visco</b>
+  <span><a href="#data">Data</a><a href="https://github.com/AC-Formulations-SDL5/Inline_Flow">GitHub</a></span>
+</nav>
+
+<main>
+  <header>
+    <p class="eyebrow">Data</p>
+    <h1>A Peristaltic Pump That Reads the Rheology of the Liquid It Moves</h1>
+    <p class="lede">The per-recording tables behind the figures and tables of the article. Preview each one here or download it as CSV.</p>
+  </header>
+
+  <section id="data" class="grid" aria-label="Datasets"></section>
+
+  <footer>Acceleration Consortium, University of Toronto · <a href="https://github.com/AC-Formulations-SDL5/Inline_Flow">Repository</a></footer>
+</main>
+
+<dialog id="dlg" class="glass" aria-labelledby="dlg-title">
+  <div class="dh"><h3 id="dlg-title"></h3><button class="btn ghost" id="close" type="button">Close</button></div>
+  <div class="db"><p class="cols" id="dlg-cols"></p><div id="dlg-table"></div></div>
+</dialog>
+
+<script>
+const SETS = [
+  ["pump_cycles", "Physics", "Pump cycles", "One measured cycle of the four-roller pump at five viscosities, normalized in phase and flow.", "Figure 3"],
+  ["newtonian_recordings", "Predict mode", "Newtonian blends", "Signal descriptors of every sensor recording, with the reference viscosity of each blend.", "Figure 4"],
+  ["peg_formulations", "Predict mode", "PEG formulations", "Power-law consistency K and flow index n of the thirteen PEG solutions.", "Table 2"],
+  ["peg_recordings", "Predict mode", "PEG recordings", "Signal descriptors of every PEG sensor recording, by formulation, run, sensor and pump speed.", "Figure 5"],
+  ["mixing_stream", "Predict mode", "Mixing run", "Reference and inline viscosity for each window of the 29-step robotic mixing run.", "Figure 6, Figures S5–S6"],
+  ["carbopol_recordings", "Detect mode", "Carbopol 980", "Transition indicators of every recording across concentration and pump speed.", "Figure 7, Figure S7"],
+  ["poloxamer_recordings", "Detect mode", "Poloxamer 407", "Transition indicators of every recording across temperature and pump speed.", "Figure 7, Figure S9"],
+  ["poloxamer_reference", "Reference", "Poloxamer 407 viscometry", "Rotational viscometry of the Poloxamer solution against temperature.", "Figure S8"],
+];
+
+const grid = document.getElementById("data");
+const cache = {};
+const parse = t => t.trim().split(/\r?\n/).map(l => l.split(","));
+
+async function load(id) {
+  if (!cache[id]) cache[id] = fetch(`data/${id}.csv`).then(r => r.text()).then(parse);
+  return cache[id];
+}
+
+for (const [id, tag, name, desc, used] of SETS) {
+  const c = document.createElement("article");
+  c.className = "card glass";
+  c.innerHTML = `<span class="tag">${tag}</span><h2>${name}</h2><p>${desc}</p>
+    <div class="meta" id="m-${id}">${used}</div>
+    <div class="row"><button class="btn ghost" type="button">Preview</button>
+    <a class="btn primary" href="data/${id}.csv" download>Download CSV</a></div>`;
+  c.querySelector("button").onclick = () => preview(id, name);
+  grid.appendChild(c);
+  load(id).then(rows => {
+    document.getElementById(`m-${id}`).textContent = `${used} · ${rows.length - 1} rows · ${rows[0].length} columns`;
+  }).catch(() => {});
+}
+
+const dlg = document.getElementById("dlg");
+document.getElementById("close").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+async function preview(id, name) {
+  const rows = await load(id);
+  const n = Math.min(rows.length, 41);
+  document.getElementById("dlg-title").textContent = name;
+  document.getElementById("dlg-cols").textContent = `First ${n - 1} of ${rows.length - 1} rows. Download the CSV for the full table.`;
+  const esc = s => s.replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
+  const head = `<tr>${rows[0].map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr>`;
+  const body = rows.slice(1, n).map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("");
+  document.getElementById("dlg-table").innerHTML = `<table>${head}${body}</table>`;
+  dlg.showModal();
+}
+</script>
+</body>
+</html>
