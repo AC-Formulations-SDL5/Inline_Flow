@@ -21,3 +21,8 @@ Website with interactive charts, figures and downloads: https://ac-formulations-
 ## Figures
 
 `figures/figure1.png` to `figures/figure8.png` are the main figures of the article.
+
+## Contact
+
+- Mahdi Rastegar (corresponding author): [LinkedIn](https://www.linkedin.com/in/mahdirstgr/), [GitHub](https://github.com/mahdi-rstgr)
+- Frantz Le Devedec: [LinkedIn](https://www.linkedin.com/in/frantzld56/)

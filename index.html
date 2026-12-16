@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InFlow Visco</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2a78d6">
+<meta property="og:image" content="https://ac-formulations-sdl5.github.io/Inline_Flow/icon-512.png">
 <meta name="description" content="A peristaltic pump that reads the rheology of the liquid it moves. Interactive data, figures and downloads.">
 <style>
   :root {
@@ -40,7 +45,8 @@
            -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); }
   nav { position: sticky; top: 12px; z-index: 20; margin: 12px auto 0; width: min(1080px, calc(100% - 24px));
         border-radius: 18px; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
-  nav b { font-weight: 600; letter-spacing: -.02em; }
+  nav b { font-weight: 600; letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 9px; }
+  nav b img { width: 24px; height: 24px; border-radius: 7px; }
   nav span { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
   nav a { color: var(--ink2); text-decoration: none; }
   nav a:hover { color: var(--ink); }
@@ -142,6 +148,15 @@
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; max-width: 760px; margin: 0 auto; }
+  .person { border-radius: 26px; padding: 26px; text-align: center; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s; }
+  .person:hover { transform: translateY(-3px); background: var(--glass2); }
+  .av { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; color: #fff; font: 600 22px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #2a78d6, #7b61ff 60%, #1baf7a); box-shadow: 0 8px 24px -8px rgba(123,97,255,.6); }
+  .person h4 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+  .person p { margin: 4px 0 16px; color: var(--ink2); font-size: 14px; }
+  .person .row { justify-content: center; }
+  .btn svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; }
   footer { text-align: center; color: var(--ink2); font-size: 13px; margin-top: 96px; }
   footer a { color: var(--accent); text-decoration: none; }
 </style>
@@ -150,8 +165,8 @@
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <nav class="glass" aria-label="Site">
-  <b>InFlow Visco</b>
-  <span><a href="#explore">Explore</a><a href="#figures">Figures</a><a href="#data">Data</a><a href="https://github.com/AC-Formulations-SDL5/Inline_Flow">GitHub</a></span>
+  <b><img src="favicon.svg" alt="">InFlow Visco</b>
+  <span><a href="#explore">Explore</a><a href="#figures">Figures</a><a href="#data">Data</a><a href="#contact">Contact</a><a href="https://github.com/AC-Formulations-SDL5/Inline_Flow">GitHub</a></span>
 </nav>
 
 <main>
@@ -208,7 +223,20 @@
     <div class="grid" id="cards"></div>
   </section>
 
-  <footer>Acceleration Consortium, University of Toronto · <a href="https://github.com/AC-Formulations-SDL5/Inline_Flow">Repository</a></footer>
+  <section id="contact" class="reveal">
+    <div class="head">
+      <p class="eyebrow">Contact</p>
+      <h2>Get in touch.</h2>
+    </div>
+    <div class="people">
+      <div class="person glass"><div class="av" aria-hidden="true">MR</div><h4>Mahdi Rastegar</h4><p>Corresponding author · Acceleration Consortium, University of Toronto</p>
+        <div class="row"><a class="btn primary" href="https://www.linkedin.com/in/mahdirstgr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a class="btn ghost" href="https://github.com/mahdi-rstgr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a></div></div>
+      <div class="person glass"><div class="av" aria-hidden="true">FL</div><h4>Frantz Le Devedec</h4><p>Acceleration Consortium, University of Toronto</p>
+        <div class="row"><a class="btn primary" href="https://www.linkedin.com/in/frantzld56/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div></div>
+    </div>
+  </section>
+
+  <footer>Acceleration Consortium, University of Toronto · <a href="https://github.com/AC-Formulations-SDL5/Inline_Flow">Repository</a><br>Designed by Mahdi Rastegar</footer>
 </main>
 
 <dialog id="dlg" class="glass" aria-labelledby="dlg-title">
